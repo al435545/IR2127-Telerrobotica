@@ -5,28 +5,30 @@ using UnityEngine;
 public class MoveSphereScript : MonoBehaviour
 {
     private Rigidbody sphereRigidBody;
-    // Añade esta línea. Un valor de 10 suele ser bueno para empezar.
     public float speed = 10f; 
 
     void Start()
     {
+        // Obtenemos el Rigidbody
         this.sphereRigidBody = GetComponent<Rigidbody>();
     }
 
-    void Update()
+    // Para físicas, es mejor usar FixedUpdate que Update
+    void FixedUpdate() 
     {
-        // Multiplicamos por 'speed' para que deje de ser lento
-        if (Input.GetKey(KeyCode.W)) {
-            this.sphereRigidBody.MovePosition(transform.position + transform.forward * speed * Time.deltaTime);
-        }
-        if (Input.GetKey(KeyCode.S)) {
-            this.sphereRigidBody.MovePosition(transform.position - transform.forward * speed * Time.deltaTime);
-        }
-        if (Input.GetKey(KeyCode.D)) {
-            this.sphereRigidBody.MovePosition(transform.position + transform.right * speed * Time.deltaTime);
-        }
-        if (Input.GetKey(KeyCode.A)) {
-            this.sphereRigidBody.MovePosition(transform.position - transform.right * speed * Time.deltaTime);
-        }
+        float moveH = 0;
+        float moveV = 0;
+
+        // Detectamos las teclas
+        if (Input.GetKey(KeyCode.W)) moveV = 1;
+        if (Input.GetKey(KeyCode.S)) moveV = -1;
+        if (Input.GetKey(KeyCode.D)) moveH = 1;
+        if (Input.GetKey(KeyCode.A)) moveH = -1;
+
+        // Creamos el vector de dirección
+        Vector3 movement = new Vector3(moveH, 0.0f, moveV);
+
+        // Usamos AddForce para que la bola ruede físicamente
+        sphereRigidBody.AddForce(movement * speed);
     }
 }
