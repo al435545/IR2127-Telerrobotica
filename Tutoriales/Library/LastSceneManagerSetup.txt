@@ -1,0 +1,5 @@
+sceneSetups:
+- path: Assets/Pelota_rampa_camara.unity
+  isLoaded: 1
+  isActive: 1
+  isSubScene: 0
